@@ -28,17 +28,30 @@
       {{ with $author.Resources.GetMatch "avatar.jpg" }}
       <img class="portrait" src="{{ .RelPermalink }}" width="2167" height="2167" alt="Manos Karystinaios">
       {{ end }}
-      <div><h2>Manos Karystinaios</h2>Senior Machine Learning Engineer, <a href="https://www.mu.se/">Muse Group</a><br>Postdoctoral researcher, <a href="https://www.jku.at/">JKU Linz</a><br>Vienna, Austria</div>
+      <div><h2>Manos Karystinaios</h2>Senior Machine Learning Engineer, <a href="https://www.mu.se/">Muse Group</a><br>Postdoctoral researcher, <a href="https://www.jku.at/">JKU Linz</a><br>Vienna, Austria · <a href="/publication/">30+ publications</a></div>
     </div>
-    <p>I build machine learning systems that read and analyse music.</p>
-    <p>At Muse Group, I work on optical music recognition for MuseScore, turning scans and PDFs into scores musicians can edit. At JKU Linz, I study how computers can follow individual voices and recognise harmony, and how musicians can inspect and correct those predictions.</p>
+    <p>I develop, train, and deploy AI systems that understand, generate and transform music.</p>
+    <p>I’m Manos, a machine learning engineer and researcher working across computer vision, audio processing and generative AI. At Muse Group, I develop optical music recognition systems for MuseScore that turn scanned sheet music into editable scores. At JKU Linz, I research how machines can understand musical structure and collaborate with musicians.</p>
     <a class="email" href="mailto:{{ $email }}">{{ $email }}</a>
     <nav aria-label="Profiles"><a href="https://scholar.google.com/citations?user=bQRK3eYAAAAJ">Google Scholar</a><a href="https://github.com/manoskary">GitHub</a><a href="https://www.linkedin.com/in/manos-karistineos/">LinkedIn</a><a href="/media/resume.pdf">CV</a></nav>
   </div>
-  {{ partial "sampling.html" . }}
+  <div class="graph-story">
+    <h2>How do my music graph models learn?</h2>
+    {{ partial "sampling.html" . }}
+    <div>GraphMuse samples a passage and connects notes to beats and measures. During training, the model combines information from neighbouring notes and learns from annotated examples to recognise patterns such as chord changes.</div>
+  </div>
 </section>
-<nav class="jump" aria-label="Interactive examples"><a href="#reading">AnalysisGNN</a><a href="#scoreprompts">ScorePrompts</a><a href="#omr">Optical music recognition</a><a href="#restoration">Source restoration</a><a href="#senseshift">SenseShift</a></nav>
-{{ partial "reading.html" . }}
+<section class="engineering" aria-label="Experience and research">
+  <div><h2>Engineering at MuseScore</h2>
+    <p>I lead machine learning for optical music recognition, from training vision models to deploying them. I build evaluation tools that trace transcription errors back to the score, so we can see where musicians would need to make corrections.</p>
+  </div>
+  <div class="credentials">
+    <a href="https://github.com/manoskary/graphmuse">GraphMuse · Open-source tools for music graphs</a>
+    <a href="#background">PhD in Artificial Intelligence</a>
+    <a href="#reading">Interactive harmonic analysis with AnalysisGNN</a>
+  </div>
+</section>
+<nav class="jump" aria-label="Interactive examples"><a href="#omr">Optical music recognition</a><a href="#reading">AnalysisGNN</a><a href="#scoreprompts">ScorePrompts</a><a href="#restoration">Source restoration</a><a href="#senseshift">SenseShift</a></nav>
 {{ partial "studies.html" . }}
 <section class="columns" id="background">
   <div>
@@ -85,7 +98,7 @@
 </section>
 </main>
 <footer id="contact">
-  <div><h2>Get in touch</h2>For research collaborations, invited talks or engineering roles, email me directly.</div>
+  <div><h2>Let’s work together</h2>I welcome conversations about senior engineering roles, research collaborations, consulting and invited talks in music, audio and multimodal AI. Tell me what you’re working on and where I could help.</div>
   <div><a class="email" href="mailto:{{ $email }}">{{ $email }}</a><button type="button" id="copy" hidden>Copy email</button><span id="feedback" role="status"></span></div>
 </footer>
 </body></html>

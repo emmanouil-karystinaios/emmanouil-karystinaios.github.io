@@ -704,3 +704,27 @@ figure output {
   font-size: 15px;
 }
 .upload { text-decoration: underline; text-underline-offset: 4px; font-size: 17px; }
+
+.graph-story {
+  max-width: 460px;
+  margin: auto;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.graph-story h2 { margin-bottom: 12px; }
+.graph-story > div { margin-top: 8px; }
+.engineering {
+  display: grid;
+  grid-template-columns: 56% 38%;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid;
+  padding: 26px 0;
+}
+.engineering p { font-size: 17px; letter-spacing: 0; margin: 10px 0 0; line-height: 1.55; }
+.credentials { display: grid; gap: 10px; }
+footer > div:first-child { max-width: 660px; }
+@media (max-width: 800px) {
+  .graph-story { margin-top: 32px; }
+  .engineering { grid-template-columns: 100%; gap: 18px; }
+}
