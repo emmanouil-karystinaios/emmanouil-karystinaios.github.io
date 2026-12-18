@@ -1,0 +1,6 @@
+<footer class="archive-footer">
+  <a href="/">← Emmanouil Karystinaios</a>
+  <a href="/post/">Writing</a>
+  <a href="/publication/">Publications</a>
+  {{ with site.GetPage "/authors/admin" }}<a href="mailto:{{ .Params.email }}">{{ .Params.email }}</a>{{ end }}
+</footer>
