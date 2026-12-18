@@ -404,3 +404,156 @@ figure output {
       color 0.25s;
   }
 }
+.study {
+  align-items: center;
+}
+.study-panel {
+  min-width: 0;
+}
+.study-panel small {
+  color: #425b74;
+  font-size: 14px;
+}
+.study-panel .measure-head {
+  align-items: center;
+  padding-bottom: 10px;
+}
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 15px;
+}
+.evidence-strip,
+#pitches,
+.pipeline,
+.transport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.evidence-strip {
+  min-height: 86px;
+}
+.evidence-strip span,
+#pitches span {
+  flex: 1;
+  text-align: center;
+  border-right: 1px solid #c1ccdc;
+  font:
+    24px Lora,
+    serif;
+}
+.evidence-strip span:last-child,
+#pitches span:last-child {
+  border: none;
+}
+.evidence-strip small {
+  display: block;
+  font:
+    14px Plex,
+    sans-serif;
+}
+#evidence p {
+  min-height: 4.7em;
+  margin-top: 0;
+}
+[data-engraving] {
+  width: 100%;
+  aspect-ratio: 766/280;
+}
+#pitches span {
+  font-size: 18px;
+  padding: 5px 0;
+}
+#pitches .sounding,
+#hear {
+  background: #112d4e;
+  color: white;
+}
+.transport {
+  margin: 16px 0 10px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#hear,
+#stem {
+  font: inherit;
+  padding: 7px 12px;
+  border: 1px solid #112d4e;
+}
+#stem {
+  background: transparent;
+  color: inherit;
+}
+.pipeline {
+  border-block: 1px solid #c1ccdc;
+  padding: 14px 0;
+  font-size: 15px;
+}
+.study-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.study-panel caption {
+  text-align: left;
+  margin: 16px 0 8px;
+}
+.study-panel td,
+.study-panel th {
+  text-align: right;
+  font-weight: 400;
+  padding: 7px 3px;
+  border-bottom: 1px solid #dbe2ef;
+}
+.study-panel th:first-child {
+  text-align: left;
+}
+.better {
+  background: #e5effb;
+  color: #173b67;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.study-panel details p,
+.study-panel #verdict {
+  font-size: 16px;
+}
+@media (max-width: 940px) {
+  .study-panel {
+    margin: 28px auto 0;
+    max-width: 560px;
+  }
+}
+@media (max-width: 500px) {
+  .pipeline,
+  .transport,
+  .study-panel table {
+    font-size: 14px;
+  }
+  .study-panel .measure-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #evidence p {
+    min-height: 6.2em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .evidence-strip span,
+  .better,
+  [data-engraving]:not([hidden]) {
+    animation: appear 0.32s ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0.3;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

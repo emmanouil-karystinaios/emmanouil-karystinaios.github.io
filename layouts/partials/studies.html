@@ -1,0 +1,56 @@
+<section id="scoreprompts" class="columns study" aria-labelledby="questions-title">
+  <div>
+    <h2 id="questions-title">What happens in measure 32?</h2>
+    <p>Ask ScorePrompts about a passage and you can trace the answer back to specific events in the score. For a question like this, the system looks up existing predictions by measure, beat and note. It can answer without another language model call.</p>
+    <p>Here’s the example from our paper. The bar looks like a dominant seventh leading towards a cadence. Zoom in and the predictions disagree. Which details explain the difference?</p>
+    <div class="refs"><a href="https://huggingface.co/spaces/manoskary/scoreprompts">Try ScorePrompts</a><a href="/post/scoreprompts/">Walkthrough</a><a href="https://arxiv.org/pdf/2609.13291#page=2">Fig. 1a</a><a href="https://www.youtube.com/watch?v=WUeJtlXmePs">ISMIR video</a></div>
+  </div>
+  <div class="study-panel">
+    <div class="measure-head"><span>ScorePrompts</span><span>Measure 32</span></div>
+    <div class="choices" role="group" aria-label="Inspect the evidence">
+      <button data-level="0" aria-pressed="true">Measure</button><button data-level="1" aria-pressed="false">Beats</button><button data-level="2" aria-pressed="false">Notes</button>
+    </div>
+    <div id="evidence" aria-live="polite">
+      <div class="evidence-strip"><span>V7</span></div>
+      <p>The measure summary assigns V7 in C major and marks an approach to a cadence.</p>
+    </div>
+    <small>Recorded predictions from the ScorePrompts paper, independent of the edits above.</small>
+  </div>
+</section>
+<section id="omr" class="columns study" aria-labelledby="omr-title">
+  <div>
+    <h2 id="omr-title">One symbol changes seven pitches</h2>
+    <p>A scan tells us where the ink is. To make the music editable, optical music recognition (OMR) has to recover which notes sound, when they start and how long they last.</p>
+    <p>Try changing the clef. The noteheads stay on the same lines and spaces, but every pitch changes. A single recognition error can affect an entire staff. Listen to both readings or open the MusicXML in a score editor.</p>
+    <div class="refs"><a href="https://audiveris.github.io/audiveris/_pages/explanation/steps/headers/">Audiveris clef detection</a><a href="https://www.soundslice.com/blog/311/sheet-music-scan-improvements/">Soundslice scan review</a><a href="https://arxiv.org/abs/2006.07885">OMR survey</a></div>
+  </div>
+  <div class="study-panel">
+    <div class="measure-head"><span>Optical music recognition</span><span>4/4</span></div>
+    <div class="choices" role="group" aria-label="Read the staff in a different clef"><button data-clef="treble" aria-pressed="true">Treble clef</button><button data-clef="bass" aria-pressed="false">Bass clef</button></div>
+    {{ range slice "treble" "bass" }}<img data-engraving="{{ . }}" src="/portfolio/examples/{{ . }}.svg" alt="{{ . }} clef, six eighth notes and a quarter note">{{ end }}
+    <div id="pitches" aria-live="polite"></div>
+    <div class="transport"><button type="button" id="hear">Play passage</button>
+    {{ range slice "treble" "bass" }}<a data-score="{{ . }}" href="/portfolio/examples/{{ . }}.musicxml" download="{{ . }}.musicxml">Download MusicXML</a>{{ end }}</div>
+    <small>Illustrative transcription engraved with Verovio. No recognition model runs here.</small>
+  </div>
+</section>
+<section id="restoration" class="columns study" aria-labelledby="restoration-title">
+  <div>
+    <h2 id="restoration-title">What’s left after separation?</h2>
+    <p>Imagine isolating the drums from a compressed recording. Music source separation (MSS) can suppress the vocals and guitars, yet the kick may still have lost its attack. Music source restoration (MSR) aims to recover what the instruments sounded like before processing.</p>
+    <p>In <em>Restore, Separate, Restore</em>, we first repair the mix, then separate eight instrument groups. Finally, a specialist for each group estimates details lost in production or separation.</p>
+    <p>Does that last step help? Choose an instrument to see where the measures of quality agree and where they diverge.</p>
+    <div class="refs"><a href="https://arxiv.org/pdf/2610.08284#page=4">Paper · Tables 1 and 2</a><a href="https://github.com/theMoro/music_source_restoration">Code and models</a></div>
+  </div>
+  <div class="study-panel">
+    <div class="measure-head"><span>MSR Challenge · test set</span><label>Stem <select id="stem"></select></label></div>
+    <div class="pipeline"><span>Restore mix</span> → <span>Separate</span> → <span>Restore stem</span></div>
+    <table><caption>Effect of the final restoration stage</caption><thead><tr><th>Metric</th><th>Stages 1 + 2</th><th>All three</th></tr></thead><tbody id="results"></tbody></table>
+    <small>↑ Higher is better. ↓ Lower is better. Blue marks the better value.</small>
+    <p id="verdict" aria-live="polite"></p>
+    <details><summary>What does restoring the mix add?</summary><p>Across all stems, restoring the mix before separation raises MMSNR from 3.980 to 4.047 dB. ZIMT drops from 0.015 to 0.014 and FAD from 0.300 to 0.293. All three favour the extra step.</p></details>
+    <details><summary>What do the metrics tell us?</summary>
+      <p>MMSNR compares the signal with a clean reference at several Mel spectrogram resolutions. ZIMT compares the signals through a model of human hearing. FAD compares distributions of audio features. These scores cannot tell us which version a listener would prefer.</p>
+    </details>
+  </div>
+</section>
