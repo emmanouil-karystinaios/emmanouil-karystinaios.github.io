@@ -9,26 +9,53 @@
   <link rel="alternate" type="application/rss+xml" href="/index.xml">
   <link rel="stylesheet" href="/portfolio/home.css">
   <script defer src="/portfolio/sampling.js"></script>
+  <script defer src="/portfolio/voices.js"></script>
 </head>
 <body>
 <header id="about">
   <h1>Emmanouil Karystinaios</h1>
-  <nav aria-label="Main"><a href="#demos">Projects</a><a href="/publication/">Publications</a><a href="/post/">Writing</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#background">Background</a><a href="#demos">Projects</a><a href="/publication/">Publications</a><a href="/post/">Writing</a><a class="contact-link" href="#contact">Contact</a></nav>
 </header>
 <main>
 <section class="intro" aria-label="About Manos">
   <div>
     <div class="profile">
-      {{ with site.GetPage "/authors/admin" }}{{ with .Resources.GetMatch "avatar*" }}
+      {{ $author := site.GetPage "/authors/admin" }}
+      {{ $email := $author.Params.email }}
+      {{ with $author.Resources.GetMatch "avatar.jpg" }}
       {{ $photo := .Fill "270x270 Center" }}
-      <img src="{{ $photo.RelPermalink }}" width="118" height="118" alt="Manos Karystinaios">
-      {{ end }}{{ end }}
-      <div>Senior ML Engineer, <a href="https://www.mu.se/">Muse Group</a><br>Postdoc, <a href="https://www.jku.at/">JKU Linz</a></div>
+      <svg class="portrait" viewBox="0 0 270 270" role="img" aria-label="Manos Karystinaios">
+        <defs>
+          <clipPath id="silhouette">
+            <path d="M0 233Q10 218 30 209L64 193 74 185 80 185 89 169 94 166 94 137Q85 138 84 124Q77 98 85 99L91 103 89 76Q86 53 103 43Q116 26 146 24Q180 24 190 44Q197 51 192 76L188 104Q196 97 191 119Q187 139 180 140L170 171 178 184 184 202 201 209 231 225Q247 240 260 270L260 270H0Z"/>
+          </clipPath>
+        </defs>
+        <image href="{{ $photo.RelPermalink }}" width="270" height="270" clip-path="url(#silhouette)"/>
+      </svg>
+      {{ end }}
+      <div><h2>Manos Karystinaios</h2>Senior Machine Learning Engineer, <a href="https://www.mu.se/">Muse Group</a><br>Postdoctoral researcher, <a href="https://www.jku.at/">JKU Linz</a><br>Vienna, Austria</div>
     </div>
-    <p>I’m Manos. I build tools that turn scans of sheet music into editable scores in MuseScore. At JKU, I study how computers can recognise voices and harmony in a score.</p>
+    <p>I build machine learning systems that read and analyse music.</p>
+    <p>At Muse Group, I work on optical music recognition for MuseScore, turning scans and PDFs into scores musicians can edit. At JKU Linz, I study how computers can follow individual voices and recognise harmony, and how musicians can inspect and correct those predictions.</p>
+    <a class="email" href="mailto:{{ $email }}">{{ $email }}</a>
     <nav aria-label="Profiles"><a href="https://scholar.google.com/citations?user=bQRK3eYAAAAJ">Google Scholar</a><a href="https://github.com/manoskary">GitHub</a><a href="https://www.linkedin.com/in/manos-karistineos/">LinkedIn</a><a href="/media/resume.pdf">CV</a></nav>
   </div>
   {{ partial "sampling.html" . }}
+</section>
+{{ partial "voices.html" . }}
+<section class="columns" id="background">
+  <div>
+    <h2>From composition to machine learning</h2>
+    <p>I started out studying composition and analysis in Thessaloniki. In Paris, I studied musical programming and mathematical logic before moving to Linz for a PhD in artificial intelligence.</p>
+    <p>I use graph neural networks to study how notes relate to one another, from the movement of a single voice to the harmony of a whole passage. My work in audio includes restoring recordings and building tools for sound design.</p>
+    <a href="/media/resume.pdf">Download my CV (PDF)</a>
+  </div>
+  <div>
+    <h2>Education</h2>
+    {{ range $author.Params.education.courses }}
+      <div class="degree"><span>{{ .year }}</span><div>{{ .course }}<br><small>{{ .institution }}</small></div></div>
+    {{ end }}
+  </div>
 </section>
 <div class="columns" id="work">
   <section id="demos">
@@ -60,5 +87,8 @@
   <a href="/publication/">All publications</a>
 </section>
 </main>
-<footer id="contact"><span>Vienna, Austria</span><a href="mailto:manoskaristineos@gmail.com">manoskaristineos@gmail.com</a></footer>
+<footer id="contact">
+  <div><h2>Get in touch</h2>For research collaborations, invited talks or engineering roles, email me directly.</div>
+  <div><a class="email" href="mailto:{{ $email }}">{{ $email }}</a><button type="button" id="copy" hidden>Copy email</button><span id="feedback" role="status"></span></div>
+</footer>
 </body></html>

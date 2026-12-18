@@ -1,7 +1,7 @@
 const el = (id) => document.getElementById(id),
-  bar = document.querySelector("input"),
-  btn = document.querySelector("button"),
-  caption = document.querySelector("output");
+  bar = document.querySelector("#timeline"),
+  btn = document.querySelector("#sampling button"),
+  caption = document.querySelector("#sampling output");
 function add(id, tag, attrs) {
   let a = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (let k in attrs) a.setAttribute(k, attrs[k]);

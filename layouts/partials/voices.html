@@ -1,0 +1,23 @@
+<section id="voices" class="columns">
+  <div>
+    <h2>Can you follow two melodies at once?</h2>
+    <p>Each mark is a note. Higher marks mean higher pitches. Listen for the moment the rising melody passes the falling one, then try each on its own.</p>
+    <p>In a piano score, following the highest note would switch melodies at the crossing. My work on <a href="https://arxiv.org/abs/2304.14848">voice separation</a> treats this as a prediction problem. Which note belongs next in the same voice?</p>
+  </div>
+  <div class="instrument">
+    <svg viewBox="0 0 480 174" role="img" aria-label="A rising and a falling melody cross between the fourth and fifth notes">
+      <g stroke="#dbe2ef" stroke-width="1"><path d="M0 28H480M0 68H480M0 108H480M0 148H480"/></g>
+      <g id="lines"></g>
+      <path id="cursor" d="M0 8V165" stroke="#112d4e" opacity="0"/>
+    </svg>
+    <div class="transport">
+      <button id="listen" type="button">Play</button>
+      <div role="group" aria-label="Choose voices">
+        <button data-part="both" aria-pressed="true">Both</button>
+        <button data-part="up" aria-pressed="false">Rising</button>
+        <button data-part="down" aria-pressed="false">Falling</button>
+      </div>
+    </div>
+    <small>Illustrative example · synthesised audio</small>
+  </div>
+</section>

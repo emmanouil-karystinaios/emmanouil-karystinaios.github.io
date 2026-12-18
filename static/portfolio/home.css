@@ -193,3 +193,172 @@ figure output {
     margin-top: 4px;
   }
 }
+.portrait {
+  width: 29%;
+  max-width: 152px;
+  flex: none;
+  align-self: end;
+}
+.profile {
+  padding-bottom: 0;
+  border-bottom: 1px solid #c1ccdc;
+  gap: 16px;
+}
+.profile > div {
+  padding-bottom: 12px;
+  line-height: 1.55;
+  font-size: 16px;
+}
+.profile h2 {
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+.intro p,
+.columns p {
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: 0;
+  margin: 14px 0;
+}
+.intro p:first-of-type {
+  font:
+    24px/1.35 Lora,
+    serif;
+  letter-spacing: -0.025em;
+  margin-top: 22px;
+}
+.email,
+.contact-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #245d9c;
+}
+.email {
+  display: inline-block;
+  font-size: 18px;
+  margin: 6px 0 12px;
+}
+#contact {
+  padding: 42px 0 60px;
+}
+#contact h2 {
+  margin-bottom: 10px;
+}
+#contact > div:first-child {
+  max-width: 480px;
+}
+#contact .email {
+  display: block;
+}
+#copy {
+  border: 0;
+  background: none;
+  font: inherit;
+  padding: 0 10px 0 0;
+  text-decoration: underline;
+}
+.degree {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  border-top: 1px solid #c1ccdc;
+  padding: 10px 0;
+}
+.degree small,
+.instrument small {
+  font-size: 14px;
+  color: #425b74;
+}
+#voices {
+  align-items: center;
+}
+.instrument svg {
+  width: 100%;
+  display: block;
+}
+.transport,
+.transport > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.transport {
+  margin: 8px 0 14px;
+}
+.transport button {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 9px 12px;
+}
+.transport button[aria-pressed="true"] {
+  color: #112d4e;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+#listen {
+  color: white;
+  background: #112d4e;
+  min-width: 76px;
+}
+#lines rect {
+  stroke-width: 6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  #lines g,
+  a,
+  .transport button {
+    transition:
+      opacity 0.25s,
+      color 0.2s,
+      background-color 0.2s;
+  }
+  #listen:hover {
+    background: #315f96;
+  }
+  a:hover {
+    color: #143350;
+  }
+}
+@media (max-width: 1050px) {
+  header nav {
+    width: 100%;
+    justify-content: start;
+  }
+}
+@media (max-width: 560px) {
+  header nav {
+    font-size: 13px;
+    gap: 10px 15px;
+  }
+  .profile > div {
+    font-size: 14px;
+  }
+  .profile h2 {
+    font-size: 20px;
+  }
+  .profile {
+    gap: 10px;
+  }
+  .intro p:first-of-type {
+    font-size: 21px;
+  }
+  .intro p,
+  .columns p {
+    font-size: 16px;
+  }
+  .transport button {
+    padding: 10px 7px;
+    font-size: 14px;
+  }
+  .degree {
+    grid-template-columns: 80px 1fr;
+    font-size: 15px;
+  }
+  .email {
+    font-size: 16px;
+  }
+}
