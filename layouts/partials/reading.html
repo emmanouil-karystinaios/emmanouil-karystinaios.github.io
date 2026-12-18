@@ -1,0 +1,31 @@
+<section id="reading" class="columns" aria-labelledby="reading-title">
+  <div>
+    <h2 id="reading-title">Where does the harmony change?</h2>
+    <p>In measure 32, AnalysisGNN switches three times between two labels. Both describe the same dominant harmony in C major. The question is whether to include F, the seventh of the chord, in the analysis.</p>
+    <p>Should each change get its own label, or does one chord hold throughout? In AnalysisGNN, a musician can correct the entire bar in one edit and use that decision to guide the model in the next passage.</p>
+    <a href="/post/analysisgnn/">Read the walkthrough</a> · <a href="https://analysisgnn.com/">Open AnalysisGNN</a>
+  </div>
+  <div class="example">
+    <div class="measure-head"><span>AnalysisGNN · mm. 31–33</span><span>Key of C</span></div>
+    <svg viewBox="272 362 456 184" role="img" aria-label="Piano score with measure 32 selected between two tonic chords. The four labels are V65, V6, V65, V6.">
+      <image href="/post/analysisgnn/score-correction.png" width="1333" height="621"/>
+      <rect x="427" y="528" width="146" height="16" fill="white"/>
+      <rect id="region" x="428" y="377" width="144" height="150" fill="#315f96" opacity=".09"/>
+      <g id="labels" font-size="11" fill="#112d4e" text-anchor="middle">
+        <text x="437" y="539">V65</text><text x="456" y="539">V6</text>
+        <text x="474" y="539">V65</text><text x="528" y="539">V6</text>
+      </g>
+    </svg>
+    <div id="editor" hidden>
+      <div class="choices" role="group" aria-label="Choose a reading for measure 32">
+        <button data-rn="original" aria-pressed="true">Model</button>
+        <button data-rn="V65" aria-pressed="false">Use V65</button>
+        <button data-rn="V6" aria-pressed="false">Use V6</button>
+      </div>
+      <div class="tones"><span>Chord tones</span><strong>G</strong><strong>B</strong><strong>D</strong><strong id="seventh">F</strong></div>
+      <p id="explanation" aria-live="polite"></p>
+    </div>
+    <small>Interactive replay of a published example. Edits stay on this page.</small>
+    <noscript><a href="/post/analysisgnn/score-correction.png">See the original predictions</a></noscript>
+  </div>
+</section>

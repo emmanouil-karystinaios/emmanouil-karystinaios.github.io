@@ -263,61 +263,73 @@ figure output {
   border-top: 1px solid #c1ccdc;
   padding: 10px 0;
 }
+
 .degree small,
-.instrument small {
+.example small {
   font-size: 14px;
   color: #425b74;
 }
-#voices {
+#reading {
   align-items: center;
 }
-.instrument svg {
+.example {
+  min-width: 0;
+}
+.example svg {
   width: 100%;
   display: block;
+  overflow: hidden;
+  mix-blend-mode: multiply;
 }
-.transport,
-.transport > div {
+.measure-head,
+.choices {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  font-size: 15px;
 }
-.transport {
-  margin: 8px 0 14px;
+.measure-head {
+  color: #425b74;
 }
-.transport button {
+.choices {
+  border-block: 1px solid #c1ccdc;
+}
+.choices button {
   font: inherit;
-  background: none;
+  background: transparent;
   border: 0;
-  padding: 9px 12px;
+  padding: 10px 0;
+  flex: 1;
 }
-.transport button[aria-pressed="true"] {
+.choices button[aria-pressed="true"] {
   color: #112d4e;
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 2px;
+  box-shadow: inset 0 -2px #315f96;
+  background: #eaf0f8;
 }
-#listen {
-  color: white;
-  background: #112d4e;
-  min-width: 76px;
+#explanation {
+  font-size: 16px;
+  min-height: 3.2em;
+  margin: 12px 0 6px;
 }
-#lines rect {
-  stroke-width: 6;
+@media (max-width: 940px) {
+  .example {
+    margin: 26px auto 0;
+    max-width: 560px;
+  }
+}
+@media (max-width: 560px) {
+  #explanation {
+    min-height: 4.7em;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
-  #lines g,
   a,
-  .transport button {
+  .choices button {
     transition:
-      opacity 0.25s,
       color 0.2s,
       background-color 0.2s;
-  }
-  #listen:hover {
-    background: #315f96;
   }
   a:hover {
     color: #143350;
@@ -350,15 +362,45 @@ figure output {
   .columns p {
     font-size: 16px;
   }
-  .transport button {
-    padding: 10px 7px;
-    font-size: 14px;
-  }
+
   .degree {
     grid-template-columns: 80px 1fr;
     font-size: 15px;
   }
   .email {
     font-size: 16px;
+  }
+}
+.tones {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  color: #425b74;
+  font-size: 15px;
+}
+.tones strong {
+  font:
+    20px Lora,
+    serif;
+  color: #112d4e;
+}
+.tones[data-mode="original"] #seventh {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+.tones[data-mode="V6"] #seventh {
+  text-decoration: line-through;
+  color: #8998a9;
+}
+.tones[data-mode="V65"] #seventh {
+  color: #315f96;
+  transform: scale(1.15);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #seventh {
+    transition:
+      transform 0.25s,
+      color 0.25s;
   }
 }
