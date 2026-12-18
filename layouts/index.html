@@ -26,15 +26,7 @@
       {{ $author := site.GetPage "/authors/admin" }}
       {{ $email := $author.Params.email }}
       {{ with $author.Resources.GetMatch "avatar.jpg" }}
-      {{ $photo := .Fill "270x270 Center" }}
-      <svg class="portrait" viewBox="0 0 270 270" role="img" aria-label="Manos Karystinaios">
-        <defs>
-          <clipPath id="silhouette">
-            <path d="M0 233Q10 218 30 209L64 193 74 185 80 185 89 169 94 166 94 137Q85 138 84 124Q77 98 85 99L91 103 89 76Q86 53 103 43Q116 26 146 24Q180 24 190 44Q197 51 192 76L188 104Q196 97 191 119Q187 139 180 140L170 171 178 184 184 202 201 209 231 225Q247 240 260 270L260 270H0Z"/>
-          </clipPath>
-        </defs>
-        <image href="{{ $photo.RelPermalink }}" width="270" height="270" clip-path="url(#silhouette)"/>
-      </svg>
+      <img class="portrait" src="{{ .RelPermalink }}" width="2167" height="2167" alt="Manos Karystinaios">
       {{ end }}
       <div><h2>Manos Karystinaios</h2>Senior Machine Learning Engineer, <a href="https://www.mu.se/">Muse Group</a><br>Postdoctoral researcher, <a href="https://www.jku.at/">JKU Linz</a><br>Vienna, Austria</div>
     </div>
