@@ -1,0 +1,67 @@
+<figure id="sampling">
+  <noscript
+    ><img
+      width="100%"
+      src="/portfolio/graphmuse.png"
+      alt="GraphMuse score graph with sampled notes, beats and measures"
+    /><style>
+      #sampling svg,
+      #sampling button,
+      #sampling input {
+        display: none;
+      }
+    </style></noscript
+  ><svg
+    viewBox="0 0 1150 1010"
+    aria-label="GraphMuse sampling at note, beat and measure level"
+  >
+    <defs>
+      <image
+        id="paper"
+        href="/portfolio/graphmuse.png"
+        width="1150"
+        height="1030"
+      />
+      <filter id="ink" color-interpolation-filters="sRGB">
+        <feColorMatrix
+          values=".33 .34 .33 0 0 .33 .34 .33 0 0 .33 .34 .33 0 0 0 0 0 1 0"
+        />
+        <feComponentTransfer>
+          <feFuncR type="linear" slope="1.55" />
+          <feFuncG type="linear" slope="1.55" />
+          <feFuncB type="linear" slope="1.55" />
+        </feComponentTransfer>
+      </filter>
+      <clipPath id="score"><rect width="1150" height="340" /></clipPath>
+      <clipPath id="reveal">
+        <rect id="window" y="350" height="380" width="1150" />
+      </clipPath>
+      <clipPath id="lower"><rect width="1150" y="730" height="280" /></clipPath>
+    </defs>
+    <use href="#paper" clip-path="url(#score)" />
+    <g id="highlights"></g>
+    <use href="#paper" transform="translate(-2 366)" clip-path="url(#score)" />
+    <g id="edges"></g>
+    <use href="#paper" clip-path="url(#reveal)" />
+    <g id="bands"></g>
+    <use
+      href="#paper"
+      clip-path="url(#lower)"
+      filter="url(#ink)"
+      style="mix-blend-mode: multiply"
+    />
+    <g id="dots"></g>
+  </svg>
+  <figcaption>
+    <a href="https://arxiv.org/pdf/2407.12671#page=4">GraphMuse · Fig. 3</a
+    ><button>Pause</button>
+  </figcaption>
+  <input
+    id="timeline"
+    type="range"
+    min="0"
+    max="14000"
+    value="0"
+    aria-label="Animation timeline"
+  /><output for="timeline"></output>
+</figure>

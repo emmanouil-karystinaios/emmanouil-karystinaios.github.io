@@ -1,0 +1,29 @@
+// Keep the existing archive controls, article layouts and notation intact.
+@font-face {
+  font-family: PortfolioText;
+  src: url("/portfolio/plex.ttf");
+  font-display: swap;
+}
+@font-face {
+  font-family: PortfolioTitle;
+  src: url("/portfolio/lora.ttf");
+  font-display: swap;
+}
+body,
+.navbar {
+  font-family: PortfolioText, sans-serif;
+}
+h1,
+h2,
+.navbar-brand {
+  font-family: PortfolioTitle, serif;
+  font-weight: normal;
+}
+body:not(.dark) {
+  color: #112d4e;
+  background: #fcfcfb;
+  .article-container a:not(.btn),
+  .pub-list-item a:not(.btn) {
+    color: #315f96;
+  }
+}

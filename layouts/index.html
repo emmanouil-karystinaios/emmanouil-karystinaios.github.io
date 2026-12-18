@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Site.Title }} | Music AI research and engineering</title>
+  <meta name="description" content="Emmanouil Karystinaios works on optical music recognition at Muse Group and symbolic music analysis at JKU Linz. Explore interactive demos, publications and writing.">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" href="/index.xml">
+  <link rel="stylesheet" href="/portfolio/home.css">
+  <script defer src="/portfolio/sampling.js"></script>
+</head>
+<body>
+<header id="about">
+  <h1>Emmanouil Karystinaios</h1>
+  <nav aria-label="Main"><a href="#demos">Projects</a><a href="/publication/">Publications</a><a href="/post/">Writing</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section class="intro" aria-label="About Manos">
+  <div>
+    <div class="profile">
+      {{ with site.GetPage "/authors/admin" }}{{ with .Resources.GetMatch "avatar*" }}
+      {{ $photo := .Fill "270x270 Center" }}
+      <img src="{{ $photo.RelPermalink }}" width="118" height="118" alt="Manos Karystinaios">
+      {{ end }}{{ end }}
+      <div>Senior ML Engineer, <a href="https://www.mu.se/">Muse Group</a><br>Postdoc, <a href="https://www.jku.at/">JKU Linz</a></div>
+    </div>
+    <p>I’m Manos. I build tools that turn scans of sheet music into editable scores in MuseScore. At JKU, I study how computers can recognise voices and harmony in a score.</p>
+    <nav aria-label="Profiles"><a href="https://scholar.google.com/citations?user=bQRK3eYAAAAJ">Google Scholar</a><a href="https://github.com/manoskary">GitHub</a><a href="https://www.linkedin.com/in/manos-karistineos/">LinkedIn</a><a href="/media/resume.pdf">CV</a></nav>
+  </div>
+  {{ partial "sampling.html" . }}
+</section>
+<div class="columns" id="work">
+  <section id="demos">
+    <h2>Selected projects</h2>
+    {{ range first 2 site.Data.demos.featured }}
+      <div class="row"><a href="{{ .href }}">{{ .title }}</a><span>{{ .summary }}</span></div>
+    {{ end }}
+    <div class="row"><a href="https://github.com/manoskary/neural-morphing">Neural Morphing</a><span>Transform a sound using a palette of reference sounds.</span></div>
+    <div class="row"><a href="https://github.com/manoskary/graphmuse">GraphMuse</a><span>Build and sample graphs from musical scores in Python.</span></div>
+    <details><summary>More demos</summary>
+      {{ range (after 2 site.Data.demos.featured | append site.Data.demos.more) }}
+        <div class="row"><a href="{{ .href }}">{{ .title }}</a><span>{{ .summary }}</span></div>
+      {{ end }}
+    </details>
+  </section>
+  <section id="posts">
+    <h2>Recent writing</h2>
+    {{ range first 3 (where site.RegularPages "Section" "post").ByDate.Reverse }}
+      <div class="row"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+    {{ end }}
+    <a href="/post/">All writing</a>
+  </section>
+</div>
+<section id="publications">
+  <h2>Recent publications</h2>
+  {{ range first 5 (where site.RegularPages "Section" "publication").ByDate.Reverse }}
+    <div class="row"><time>{{ .Date.Format "Jan 2006" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+  {{ end }}
+  <a href="/publication/">All publications</a>
+</section>
+</main>
+<footer id="contact"><span>Vienna, Austria</span><a href="mailto:manoskaristineos@gmail.com">manoskaristineos@gmail.com</a></footer>
+</body></html>
