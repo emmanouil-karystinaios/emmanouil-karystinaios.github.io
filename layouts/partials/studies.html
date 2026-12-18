@@ -1,49 +1,165 @@
 <section id="scoreprompts" class="columns study" aria-labelledby="questions-title">
-  <div>
-    <h2 id="questions-title">What happens in measure 32?</h2>
-    <p>Ask ScorePrompts about a passage and you can trace the answer back to specific events in the score. For a question like this, the system looks up existing predictions by measure, beat and note. It can answer without another language model call.</p>
-    <p>Here’s the example from our paper. The bar looks like a dominant seventh leading towards a cadence. Zoom in and the predictions disagree. Which details explain the difference?</p>
-    <div class="refs"><a href="https://huggingface.co/spaces/manoskary/scoreprompts">Try ScorePrompts</a><a href="/post/scoreprompts/">Walkthrough</a><a href="https://arxiv.org/pdf/2609.13291#page=2">Fig. 1a</a><a href="https://www.youtube.com/watch?v=WUeJtlXmePs">ISMIR video</a></div>
-  </div>
-  <div class="study-panel">
-    <div class="measure-head"><span>ScorePrompts</span><span>Measure 32</span></div>
-    <div class="choices" role="group" aria-label="Inspect the evidence">
-      <button data-level="0" aria-pressed="true">Measure</button><button data-level="1" aria-pressed="false">Beats</button><button data-level="2" aria-pressed="false">Notes</button>
-    </div>
-    <div id="evidence" aria-live="polite">
-      <div class="evidence-strip"><span>V7</span></div>
-      <p>The measure summary assigns V7 in C major and marks an approach to a cadence.</p>
-    </div>
-    <small>Recorded predictions from the ScorePrompts paper, independent of the edits above.</small>
-  </div>
-</section>
+<div>
+<h2 id="questions-title">How would you describe this music?</h2>
+<p>ScorePrompts starts with a score. Specialist models estimate harmony, phrases and texture. A compiler turns those predictions into facts, a planner chooses a musical thread, and a writer describes the piece at the requested level of detail.</p>
+<p>Once the evidence is indexed, a follow-up question can go straight to the relevant beats or notes. Try asking why the description of measure 32 mentions a cadence, then check whether the notes support it.</p>
+<div class="refs"><a href="https://huggingface.co/spaces/manoskary/scoreprompts">Try ScorePrompts</a><a href="/post/scoreprompts/">Walkthrough</a><a href="https://arxiv.org/pdf/2609.13291#page=2">Fig. 1a</a><a href="https://www.youtube.com/watch?v=WUeJtlXmePs">ISMIR video</a></div>
+</div>
+<div class="study-panel">
+<div class="measure-head"><span>ScorePrompts · m. 32</span><button id="trace">Trace the answer</button></div>
+<div class="choices" role="group" aria-label="Inspect description stages">
+<button data-step="0">Evidence</button><button data-step="1">Compile</button><button data-step="2">Plan</button><button data-step="3">Write</button></div>
+<div id="process"></div>
+<div id="dialogue" aria-live="polite"></div>
+<form id="ask"><input aria-label="Question about measure 32" placeholder="Ask about notes, beats or harmony" maxlength="160" required><button>Ask</button></form>
+<div class="suggestions"><button>Why a cadence?</button><button>Which notes?</button><button>Do all beats agree?</button></div>
+<small>Guided replay of Fig. 1a. Follow-ups use local keyword matching. Open the full demo to describe your own piece.</small>
+</div></section>
 <section id="omr" class="columns study" aria-labelledby="omr-title">
-  <div>
-    <h2 id="omr-title">One symbol changes seven pitches</h2>
-    <p>A scan tells us where the ink is. To make the music editable, optical music recognition (OMR) has to recover which notes sound, when they start and how long they last.</p>
-    <p>Try changing the clef. The noteheads stay on the same lines and spaces, but every pitch changes. A single recognition error can affect an entire staff. Listen to both readings or open the MusicXML in a score editor.</p>
-    <div class="refs"><a href="https://audiveris.github.io/audiveris/_pages/explanation/steps/headers/">Audiveris clef detection</a><a href="https://www.soundslice.com/blog/311/sheet-music-scan-improvements/">Soundslice scan review</a><a href="https://arxiv.org/abs/2006.07885">OMR survey</a></div>
-  </div>
-  <div class="study-panel">
-    <div class="measure-head"><span>Optical music recognition</span><span>4/4</span></div>
-    <div class="choices" role="group" aria-label="Read the staff in a different clef"><button data-clef="treble" aria-pressed="true">Treble clef</button><button data-clef="bass" aria-pressed="false">Bass clef</button></div>
-    {{ range slice "treble" "bass" }}<img data-engraving="{{ . }}" src="/portfolio/examples/{{ . }}.svg" alt="{{ . }} clef, six eighth notes and a quarter note">{{ end }}
-    <div id="pitches" aria-live="polite"></div>
-    <div class="transport"><button type="button" id="hear">Play passage</button>
-    {{ range slice "treble" "bass" }}<a data-score="{{ . }}" href="/portfolio/examples/{{ . }}.musicxml" download="{{ . }}.musicxml">Download MusicXML</a>{{ end }}</div>
-    <small>Illustrative transcription engraved with Verovio. No recognition model runs here.</small>
-  </div>
-</section>
+<div><h2 id="omr-title">From a worn scan to an editable score</h2>
+<p>A printed note has a position on the page. A score editor needs a pitch, a start time and a duration. Optical music recognition connects those two descriptions.</p>
+<p>Follow the noteheads through a noisy scan, then select a note to correct its pitch. The notation, playback and MusicXML download all follow your edit.</p>
+<div class="refs"><a href="https://audiveris.github.io/audiveris/_pages/explanation/steps/headers/">Audiveris clef detection</a><a href="https://www.soundslice.com/blog/311/sheet-music-scan-improvements/">Soundslice scan review</a><a href="https://arxiv.org/abs/2006.07885">OMR survey</a></div>
+</div><div class="study-panel">
+<div class="choices" role="group" aria-label="Transcription stage"><button data-view="0">Scan</button><button data-view="1">Detect</button><button data-view="2">Edit score</button></div>
+<div id="page"><canvas id="scan" width="766" height="280" aria-label="Simulated faded scan"></canvas><div id="clean"><svg viewBox="0 0 766 280" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" overflow="visible" id="lj57ecv">
+   <desc>Engraved by Verovio 6.4.1-fbe8f46</desc>
+   <defs>
+      <g id="E050-lj57ecv">
+         <path transform="scale(1,-1)" d="M441 -245c-23 -4 -48 -6 -76 -6c-59 0 -102 7 -130 20c-88 42 -150 93 -187 154c-26 44 -43 103 -48 176c0 6 -1 13 -1 19c0 54 15 111 45 170c29 57 65 106 110 148s96 85 153 127c-3 16 -8 46 -13 92c-4 43 -5 73 -5 89c0 117 16 172 69 257c34 54 64 82 89 82 c21 0 43 -30 69 -92s39 -115 41 -159v-15c0 -109 -21 -162 -67 -241c-13 -20 -63 -90 -98 -118c-13 -9 -25 -19 -37 -29l31 -181c8 1 18 2 28 2c58 0 102 -12 133 -35c59 -43 92 -104 98 -184c1 -7 1 -15 1 -22c0 -123 -87 -209 -181 -248c8 -57 17 -110 25 -162 c5 -31 6 -58 6 -80c0 -30 -5 -53 -14 -70c-35 -64 -88 -99 -158 -103c-5 0 -11 -1 -16 -1c-37 0 -72 10 -108 27c-50 24 -77 59 -80 105v11c0 29 7 55 20 76c18 28 45 42 79 44h6c49 0 93 -42 97 -87v-9c0 -51 -34 -86 -105 -106c17 -24 51 -36 102 -36c62 0 116 43 140 85 c9 16 13 41 13 74c0 20 -1 42 -5 67c-8 53 -18 106 -26 159zM461 939c-95 0 -135 -175 -135 -286c0 -24 2 -48 5 -71c50 39 92 82 127 128c40 53 60 100 60 140v8c-4 53 -22 81 -55 81h-2zM406 119l54 -326c73 25 110 78 110 161c0 7 0 15 -1 23c-7 95 -57 142 -151 142h-12 zM382 117c-72 -2 -128 -47 -128 -120v-7c2 -46 43 -99 75 -115c-3 -2 -7 -5 -10 -10c-70 33 -116 88 -123 172v11c0 68 44 126 88 159c23 17 49 29 78 36l-29 170c-21 -13 -52 -37 -92 -73c-50 -44 -86 -84 -109 -119c-45 -69 -67 -130 -67 -182v-13c5 -68 35 -127 93 -176 s125 -73 203 -73c25 0 50 3 75 9c-19 111 -36 221 -54 331z" />
+      </g>
+      <g id="E084-lj57ecv">
+         <path transform="scale(1,-1)" d="M20 -78c84 97 114 180 134 329h170c-13 -32 -82 -132 -99 -151l-84 -97c-33 -36 -59 -63 -80 -81h162v102l127 123v-225h57v-39h-57v-34c0 -43 19 -65 57 -65v-34h-244v36c48 0 60 26 60 70v27h-203v39z" />
+      </g>
+      <g id="E0A4-lj57ecv">
+         <path transform="scale(1,-1)" d="M0 -39c0 68 73 172 200 172c66 0 114 -37 114 -95c0 -84 -106 -171 -218 -171c-64 0 -96 30 -96 94z" />
+      </g>
+   </defs>
+   <style type="text/css">#lj57ecv g.ending, #lj57ecv g.fing, #lj57ecv g.reh, #lj57ecv g.tempo {font-weight:bold;}#lj57ecv g.dir, #lj57ecv g.dynam, #lj57ecv g.mNum {font-style:italic;}#lj57ecv g.label {font-weight:normal;}#lj57ecv ellipse, #lj57ecv path, #lj57ecv polygon, #lj57ecv polyline, #lj57ecv rect {stroke:currentColor}#lj57ecv g.cursor {fill:dodgerblue; color:dodgerblue;}#lj57ecv g.cursor.chord {fill:limegreen; color:limegreen;}#lj57ecv g.placeholder {visibility:hidden}</style>
+   <svg class="definition-scale" color="black" font-family="Times, serif" viewBox="0 0 7660 2800">
+      <g class="page-margin" transform="translate(100, 500)">
+         <g id="v1fmimta" class="mdiv pageMilestone" />
+         <g id="w5ebb1h" class="score pageMilestone" />
+         <g id="l1q7ibet" class="system">
+            <g id="y4wdyja" class="section placeholder systemMilestone">
+               <ellipse cx="0" cy="-540" rx="90" ry="90" />
+            </g>
+            <g id="f1sgpryq" class="section placeholder systemMilestone">
+               <ellipse cx="0" cy="0" rx="90" ry="90" />
+            </g>
+            <g id="lj8t20c" class="measure">
+               <g id="uefpwex" class="staff">
+                  <path d="M0 540 L7466 540" stroke-width="13" />
+                  <path d="M0 720 L7466 720" stroke-width="13" />
+                  <path d="M0 900 L7466 900" stroke-width="13" />
+                  <path d="M0 1080 L7466 1080" stroke-width="13" />
+                  <path d="M0 1260 L7466 1260" stroke-width="13" />
+                  <g id="u15xm4io" class="clef">
+                     <use xlink:href="#E050-lj57ecv" transform="translate(90, 1080) scale(0.72, 0.72)" />
+                  </g>
+                  <g id="v14dvjqk" class="keySig" />
+                  <g id="w1ai1gwp" class="meterSig">
+                     <use xlink:href="#E084-lj57ecv" transform="translate(721, 720) scale(0.72, 0.72)" />
+                     <use xlink:href="#E084-lj57ecv" transform="translate(721, 1080) scale(0.72, 0.72)" />
+                  </g>
+                  <g id="v1m0j261" class="layer">
+                     <g id="w1rtnb4d" class="beam">
+                        <polygon points="1491,675 3969,315 3969,405 1491,765" />
+                        <g id="xnfgqh7" class="note">
+                           <g class="notehead">
+                              <use xlink:href="#E0A4-lj57ecv" transform="translate(1283, 1260) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="uxe8lnw" class="stem">
+                              <path d="M1500 1232 L1500 693" stroke-width="18" />
+                           </g>
+                        </g>
+                        <g id="y31iccb" class="note">
+                           <g class="notehead">
+                              <use xlink:href="#E0A4-lj57ecv" transform="translate(2103, 1080) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="v1xyhm07" class="stem">
+                              <path d="M2320 1052 L2320 573" stroke-width="18" />
+                           </g>
+                        </g>
+                        <g id="z1avke0n" class="note">
+                           <g class="notehead">
+                              <use xlink:href="#E0A4-lj57ecv" transform="translate(2923, 990) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="w6uswpz" class="stem">
+                              <path d="M3140 962 L3140 453" stroke-width="18" />
+                           </g>
+                        </g>
+                        <g id="aoonjcl" class="note">
+                           <g class="notehead">
+                              <use xlink:href="#E0A4-lj57ecv" transform="translate(3743, 810) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="x1tq3v20" class="stem">
+                              <path d="M3960 782 L3960 333" stroke-width="18" />
+                           </g>
+                        </g>
+                     </g>
+                     <g id="b10upxds" class="beam">
+                        <polygon points="4771,315 5609,495 5609,585 4771,405" />
+                        <g id="cpz7rad" class="note">
+                           <g class="notehead">
+                              <use xlink:href="#E0A4-lj57ecv" transform="translate(4563, 900) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="yllkh3z" class="stem">
+                              <path d="M4780 872 L4780 333" stroke-width="18" />
+                           </g>
+                        </g>
+                        <g id="dnar7sg" class="note">
+                           <g class="notehead">
+                              <use xlink:href="#E0A4-lj57ecv" transform="translate(5383, 1080) scale(0.72, 0.72)" />
+                           </g>
+                           <g id="zomk30k" class="stem">
+                              <path d="M5600 1052 L5600 513" stroke-width="18" />
+                           </g>
+                        </g>
+                     </g>
+                     <g id="e1do39yw" class="note">
+                        <g class="notehead">
+                           <use xlink:href="#E0A4-lj57ecv" transform="translate(6203, 1260) scale(0.72, 0.72)" />
+                        </g>
+                        <g id="a4swzgt" class="stem">
+                           <path d="M6420 1232 L6420 630" stroke-width="18" />
+                        </g>
+                     </g>
+                  </g>
+               </g>
+               <g id="tff50qi" class="barLine">
+                  <path d="M7453 540 L7453 1260" stroke-width="27" />
+               </g>
+            </g>
+            <g id="orb0ps6" class="systemMilestoneEnd f1sgpryq" />
+            <g id="p1hnqaw" class="systemMilestoneEnd y4wdyja" />
+         </g>
+         <g id="qlcsjtz" class="pageMilestoneEnd w5ebb1h" />
+         <g id="r9o0fbo" class="pageMilestoneEnd v1fmimta" />
+      </g>
+   </svg>
+</svg>
+</div></div>
+<div id="edit" hidden><div id="keys"></div><div class="tools"><button id="lower">Lower</button><button id="raise">Raise</button><button id="undo">Reset</button><button id="hear">Play</button><a id="save" download="transcription.musicxml">MusicXML ↓</a></div></div>
+<p id="guide" aria-live="polite"></p>
+<small>Controlled example with synthetic scan damage. The staff layout, clef and rhythm are supplied. Pitch detection runs in your browser.</small>
+</div></section>
 <section id="restoration" class="columns study" aria-labelledby="restoration-title">
   <div>
     <h2 id="restoration-title">What’s left after separation?</h2>
     <p>Imagine isolating the drums from a compressed recording. Music source separation (MSS) can suppress the vocals and guitars, yet the kick may still have lost its attack. Music source restoration (MSR) aims to recover what the instruments sounded like before processing.</p>
     <p>In <em>Restore, Separate, Restore</em>, we first repair the mix, then separate eight instrument groups. Finally, a specialist for each group estimates details lost in production or separation.</p>
-    <p>Does that last step help? Choose an instrument to see where the measures of quality agree and where they diverge.</p>
+    <p>Listen for the cymbals and the attack of the keys. Switch stages mid-phrase to compare the same instant.</p>
     <div class="refs"><a href="https://arxiv.org/pdf/2610.08284#page=4">Paper · Tables 1 and 2</a><a href="https://github.com/theMoro/music_source_restoration">Code and models</a></div>
   </div>
   <div class="study-panel">
-    <div class="measure-head"><span>MSR Challenge · test set</span><label>Stem <select id="stem"></select></label></div>
+    <div class="measure-head"><span>Listening example</span><select id="instrument" aria-label="Listening stem"><option>Drums</option><option>Keys</option></select></div>
+<div class="choices" role="group" aria-label="Listening stage"><button data-stage="0">Mix</button><button data-stage="1">Repair</button><button data-stage="2">Isolate</button><button data-stage="3">Restore</button><button data-stage="4">Target</button></div>
+<canvas id="wave" width="860" height="135" aria-label="Audio waveform"></canvas>
+<div class="tools"><button id="listen">Play</button><input id="seek" type="range" min="0" max="8000" value="0" aria-label="Audio position"><span id="clock">0:00 / 0:08</span></div>
+<p id="audio-note"></p><small>Original synthesised loop. This browser example uses stereo unmixing and filtering. The trained models are evaluated separately below.</small>
+<details class="metrics"><summary>Explore the paper’s results</summary>
+<div class="measure-head"><span>MSR Challenge · test set</span><label>Stem <select id="stem"></select></label></div>
     <div class="pipeline"><span>Restore mix</span> → <span>Separate</span> → <span>Restore stem</span></div>
     <table><caption>Effect of the final restoration stage</caption><thead><tr><th>Metric</th><th>Stages 1 + 2</th><th>All three</th></tr></thead><tbody id="results"></tbody></table>
     <small>↑ Higher is better. ↓ Lower is better. Blue marks the better value.</small>
@@ -52,5 +168,18 @@
     <details><summary>What do the metrics tell us?</summary>
       <p>MMSNR compares the signal with a clean reference at several Mel spectrogram resolutions. ZIMT compares the signals through a model of human hearing. FAD compares distributions of audio features. These scores cannot tell us which version a listener would prefer.</p>
     </details>
-  </div>
+  </details></div>
 </section>
+
+<section id="senseshift" class="columns study" aria-labelledby="sense-title">
+<div><h2 id="sense-title">Can you change the ending without rewriting the opening?</h2>
+<p>In SenseShift, sentiment is a trajectory through a text. Assign a target to each sentence and the model fills masked spans, revising the wording to move the text towards that trajectory.</p>
+<p>Compare three versions of the same hotel review. The first sentence stays neutral. By the end, the writer either recommends the hotel or warns you away. Select a sentence to inspect what changed.</p>
+<div class="refs"><a href="https://arxiv.org/pdf/2608.24304#page=20">Paper · Fig. 7</a><a href="https://github.com/ShawMask/SenseShift">Code</a><a href="https://huggingface.co/shawhed/SenseShift-large">Model</a></div></div>
+<div class="study-panel">
+<div class="choices" role="group" aria-label="Review trajectory"><button data-arc="0">Negative</button><button data-arc="1">Original</button><button data-arc="2">Positive</button></div>
+<svg id="arc" viewBox="0 0 400 128" role="img" aria-label="Sentiment by sentence"><path d="M36 14H386M36 64H386M36 114H386" stroke="#c1ccdc"/><g fill="#425b74" font-size="12"><text x="0" y="18">+1</text><text x="6" y="68">0</text><text x="0" y="118">−1</text></g><polyline fill="none" stroke="#9ba9b9" stroke-dasharray="4 4" points="56,64 158,74 260,44 362,24"/><polyline id="curve" fill="none" stroke="#315f96" stroke-width="2"/></svg>
+<div class="choices" role="group" aria-label="Review sentence"><button data-sentence="0">S1</button><button data-sentence="1">S2</button><button data-sentence="2">S3</button><button data-sentence="3">S4</button></div>
+<div id="excerpt" aria-live="polite"></div>
+<small>Quoted endings are model outputs. Other text is paraphrased. Dashed line shows the original scores. Edited curves show targets, not guaranteed outputs.</small>
+</div></section>

@@ -1,135 +1,175 @@
 (() => {
-  // ScorePrompts, Figure 1a. These rows come from the same query.
-  const evidence = [
-    [
-      ["V7"],
-      "The measure summary assigns V7 in C major and marks an approach to a cadence.",
-    ],
-    [
-      ["V7", "V7", "V7", "V"],
-      "Beats 123–125 agree with the summary. Beat 126 drops the seventh. A single label for the whole bar hides that change.",
-    ],
-    [
-      ["B2", "D4", "G3", "D3", "D5"],
-      "The sampled rows carry V65. The low B supports a first inversion. These sampled pitches alone do not establish the seventh.",
-    ],
-  ];
   const byId = (id) => document.getElementById(id);
-  const panel = byId("evidence");
-  function choices(key, update) {
-    const buttons = document.querySelectorAll("[data-" + key + "]");
-    function activate(item) {
-      buttons.forEach((b) =>
-        b.setAttribute("aria-pressed", String(b === item)),
-      );
-      update(item.dataset[key]);
+  function choose(key, fn, initial = 0) {
+    const items = document.querySelectorAll("[data-" + key + "]");
+    function select(i) {
+      items.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+      fn(i);
     }
-    buttons.forEach((b) => (b.onclick = () => activate(b)));
-    activate(buttons[0]);
+    items.forEach((b, i) => (b.onclick = () => select(i)));
+    select(initial);
+    return select;
   }
-  choices("level", (level) => {
-    const [items, description] = evidence[level];
-    panel.firstElementChild.replaceChildren(
-      ...items.map((value, i) => {
-        const part = document.createElement("span");
-        part.textContent = value;
-        if (level === "1") {
-          const beat = document.createElement("small");
-          beat.textContent = "Beat " + (123 + i);
-          part.append(beat);
-        }
-        return part;
-      }),
-    );
-    panel.querySelector("p").textContent = description;
-  });
-
-  // One original bar. Both MusicXML files are engraved with Verovio.
-  const readings = {
-    treble: ["E4", "G4", "A4", "C5", "B4", "G4", "E4"],
-    bass: ["G2", "B2", "C3", "E3", "D3", "B2", "G2"],
-  };
-  const hear = byId("hear"),
-    strip = byId("pitches");
-  let context, selected, output, request;
-  function silence() {
-    cancelAnimationFrame(request);
-    if (output) {
-      output.disconnect();
-      output = null;
-    }
-    for (const n of strip.children) n.classList.remove("sounding");
-    hear.textContent = "Play passage";
+  const stages = [
+    "Measure 32 · C major · V7. Beats 123–125 · V7. Beat 126 · V. Sampled notes · B2, D4, G3, D3, D5.",
+    "The model identifies dominant harmony and a possible cadence approach. Flag a disagreement on the last beat and preserve the inversion from the note rows.",
+    "Lead with the feeling of suspension. Explain the dominant’s role, then qualify the seventh. Avoid claiming a resolution without the next bar.",
+    "The music leans towards a resting point. A dominant seventh holds much of the bar in tension, but the analysis drops the seventh on the final beat. We still need the next bar to hear how it resolves.",
+  ];
+  const phase = choose(
+    "step",
+    (i) => (byId("process").textContent = stages[i]),
+    3,
+  );
+  let timer;
+  function cancelTrace() {
+    clearInterval(timer);
+    timer = null;
+    byId("trace").textContent = "Trace the answer";
   }
-  choices("clef", (clef) => {
-    silence();
-    selected = clef;
-    document
-      .querySelectorAll("[data-engraving],[data-score]")
-      .forEach(
-        (n) => (n.hidden = (n.dataset.engraving || n.dataset.score) !== clef),
-      );
-    strip.replaceChildren(
-      ...readings[clef].map((pitch) => {
-        const note = document.createElement("span");
-        note.textContent = pitch;
-        return note;
-      }),
-    );
-  });
-  hear.onclick = async () => {
-    if (output) {
-      silence();
+  byId("trace").onclick = () => {
+    if (timer) {
+      cancelTrace();
       return;
     }
-    try {
-      context ??= new AudioContext();
-      await context.resume();
-      if (output) return;
-      output = context.createGain();
-      output.connect(context.destination);
-      const start = context.currentTime + 0.03,
-        step = 0.32;
-      readings[selected].forEach(([name, octave], i) => {
-        const pitch =
-          12 * (Number(octave) + 1) +
-          { C: 0, D: 2, E: 4, G: 7, A: 9, B: 11 }[name];
-        const tone = context.createOscillator(),
-          gain = context.createGain(),
-          t = start + i * step,
-          end = t + (i === 6 ? 2 : 1) * step;
-        tone.type = "triangle";
-        tone.frequency.value = 440 * 2 ** ((pitch - 69) / 12);
-        gain.gain.setValueAtTime(0, t);
-        gain.gain.linearRampToValueAtTime(0.17, t + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0001, end);
-        tone.connect(gain).connect(output);
-        tone.start(t);
-        tone.stop(end);
-      });
-      hear.textContent = "Stop";
-      function tick() {
-        const i = Math.floor((context.currentTime - start) / step);
-        if (i >= 8) {
-          silence();
-          return;
-        }
-        Array.from(strip.children).forEach((n, j) =>
-          n.classList.toggle("sounding", j === Math.min(i, 6)),
-        );
-        request = requestAnimationFrame(tick);
-      }
-      tick();
-    } catch {
-      silence();
-      hear.disabled = true;
-      hear.textContent = "Audio unavailable";
-    }
+    let i = 0;
+    phase(i);
+    byId("trace").textContent = "Stop trace";
+    timer = setInterval(() => {
+      phase(++i);
+      if (i === 3) cancelTrace();
+    }, 3200);
   };
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) silence();
-  });
-
+  document
+    .querySelectorAll("[data-step]")
+    .forEach((b) => b.addEventListener("click", cancelTrace));
+  const qa = [
+    [
+      /beat|agree|chang|126|last|end/i,
+      0,
+      "Beats 123–125 carry V7. Beat 126 carries V. That last beat is the detail a bar-level summary leaves out.",
+    ],
+    [
+      /note|bass|pitch|inversion|voic/i,
+      0,
+      "The sampled pitches are B2, D4, G3, D3 and D5. B in the bass supports first inversion. The sampled rows carry V65, although the sample alone does not establish F.",
+    ],
+    [
+      /cadence|resol|tension|why|resting/i,
+      1,
+      "The model marks a cadence approach. In C major the dominant points towards C. The prediction concerns the approach, so it does not prove a cadence has already landed.",
+    ],
+    [/plan|writer|organis|organiz/i, 2, stages[2]],
+    [
+      /key|chord|harmon|dominant|seventh|V7/i,
+      1,
+      "The local key is C major. G, B and D form the dominant triad. Adding F gives V7, the bar-level prediction.",
+    ],
+    [/describe|summar|piece|measure 32|passage/i, 3, stages[3]],
+  ];
+  function ask(q) {
+    cancelTrace();
+    const log = byId("dialogue");
+    const [, tab, answer] = qa.find(([pattern]) => pattern.test(q)) || [
+      null,
+      3,
+      "This example covers measure 32. Ask about its notes, harmony or beats, or open ScorePrompts for another passage.",
+    ];
+    phase(tab);
+    const prompt = document.createElement("strong"),
+      reply = document.createElement("p");
+    prompt.textContent = q;
+    reply.textContent = answer;
+    log.append(prompt, reply);
+    while (log.children.length > 6) log.firstElementChild.remove();
+    log.scrollTop = log.scrollHeight;
+  }
+  byId("ask").onsubmit = (e) => {
+    e.preventDefault();
+    const input = e.target.querySelector("input");
+    if (input.value.trim()) ask(input.value.trim());
+    input.value = "";
+  };
+  document
+    .querySelectorAll(".suggestions button")
+    .forEach((b) => (b.onclick = () => ask(b.textContent)));
+  const curves = [
+    [0, -0.5, -0.8, -0.9],
+    [0, -0.2, 0.4, 0.8],
+    [0, 0.4, 1, 1],
+  ];
+  const shared = "A reasonable place to sleep for the price.";
+  const reviews = [
+    [
+      shared,
+      "The room, TV and pool fall short.",
+      "The price feels excessive and the stay is a gamble.",
+      "“Poor people have to suffer in this bad place.”",
+    ],
+    [
+      shared,
+      "A cramped room lacks a microwave, fridge and coffee maker.",
+      "Better-equipped hotels cost less.",
+      "The reviewer suggests comparing prices and amenities.",
+    ],
+    [
+      shared,
+      "The low price includes everything you need.",
+      "The room is comfortable and the staff are welcoming.",
+      "“I recommend this place to all my friends and they love it too, so it’s super popular!”",
+    ],
+  ];
+  let arc = 2,
+    sentence = 3;
+  function paint() {
+    const points = curves[arc].map((v, i) => [56 + i * 102, 64 - 50 * v]);
+    byId("curve").setAttribute("points", points.join(" "));
+    byId("arc")
+      .querySelectorAll("circle")
+      .forEach((c) => c.remove());
+    points.forEach(([x, y], i) => {
+      const dot = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "circle",
+      );
+      for (const [k, v] of Object.entries({
+        cx: x,
+        cy: y,
+        r: i === sentence ? 7 : 4,
+        fill: i === sentence ? "#a04430" : "#315f96",
+      }))
+        dot.setAttribute(k, v);
+      byId("arc").append(dot);
+    });
+    const out = byId("excerpt"),
+      label = document.createElement("small"),
+      quote = document.createElement("p");
+    label.textContent =
+      ["8 edits", "Original", "6 edits"][arc] +
+      " · Sentence " +
+      (sentence + 1) +
+      " · " +
+      (arc === 1 ? "Score " : "Target ") +
+      curves[arc][sentence].toFixed(1);
+    quote.textContent = reviews[arc][sentence];
+    out.replaceChildren(label, quote);
+  }
+  choose(
+    "sentence",
+    (i) => {
+      sentence = i;
+      paint();
+    },
+    3,
+  );
+  choose(
+    "arc",
+    (i) => {
+      arc = i;
+      paint();
+    },
+    2,
+  );
   // Restore, Separate, Restore, Table 2. Pairs compare stages 1+2 with 1+2+3.
   const scores = {
     Drums: [5.604, 5.55, 0.015, 0.014, 0.399, 0.368],

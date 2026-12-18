@@ -557,3 +557,154 @@ figure output {
     }
   }
 }
+#process,
+#dialogue,
+#excerpt {
+  margin: 12px 0;
+}
+#process {
+  padding: 10px 0;
+  min-height: 110px;
+}
+#dialogue {
+  max-height: 180px;
+  overflow: auto;
+  border-left: 2px solid #c1ccdc;
+  padding-left: 14px;
+}
+#dialogue:empty {
+  display: none;
+}
+#dialogue p,
+#excerpt p,
+#audio-note,
+#guide {
+  font-size: 16px;
+  margin: 6px 0 12px;
+}
+#ask,
+.tools,
+.suggestions,
+#keys {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#ask input,
+.tools input {
+  min-width: 0;
+  flex: 1;
+}
+#ask input,
+#instrument {
+  border: 1px solid #9ba9b9;
+  padding: 8px;
+  font: inherit;
+  color: inherit;
+  background: white;
+}
+.tools,
+.suggestions {
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.study button {
+  background: transparent;
+  font: inherit;
+  border: none;
+  padding: 8px 0;
+}
+#ask button,
+#listen,
+#hear {
+  background: #112d4e;
+  color: white;
+  padding: 8px 13px;
+}
+.study button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.suggestions {
+  gap: 4px 14px;
+  font-size: 14px;
+}
+#page canvas,
+#clean svg,
+#wave,
+#arc {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#page {
+  aspect-ratio: 766/280;
+  overflow: hidden;
+}
+#scan[hidden],
+#edit[hidden] {
+  display: none;
+}
+#clean .note {
+  cursor: pointer;
+}
+#keys {
+  justify-content: space-between;
+  gap: 0;
+}
+#keys button {
+  flex: 1;
+}
+#keys [aria-pressed="true"] {
+  color: #a04430;
+  background: #faede7;
+}
+#edit .tools {
+  justify-content: space-between;
+}
+#clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+#seek {
+  accent-color: #315f96;
+}
+#arc {
+  margin: 12px 0;
+}
+#excerpt {
+  min-height: 96px;
+}
+.metrics {
+  margin-top: 16px;
+}
+#instrument {
+  padding: 4px 8px;
+}
+@media (max-width: 540px) {
+  .study .choices,
+  .tools {
+    font-size: 14px;
+  }
+  .tools {
+    gap: 7px;
+  }
+  .study .measure-head {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #dialogue p,
+  #excerpt p,
+  #process:not(:empty),
+  #audio-note {
+    animation: appear 0.24s ease-out;
+  }
+}
+.jump {
+  padding: 16px 0;
+  border-top: 1px solid #c1ccdc;
+  justify-content: space-between;
+  gap: 8px 18px;
+  font-size: 15px;
+}

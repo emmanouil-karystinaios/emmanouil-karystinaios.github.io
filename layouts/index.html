@@ -11,6 +11,8 @@
   <script defer src="/portfolio/sampling.js"></script>
   <script defer src="/portfolio/reading.js"></script>
   <script defer src="/portfolio/studies.js"></script>
+  <script defer src="/portfolio/listen.js"></script>
+  <script defer src="/portfolio/scan.js"></script>
 </head>
 <body>
 <header id="about">
@@ -43,6 +45,7 @@
   </div>
   {{ partial "sampling.html" . }}
 </section>
+<nav class="jump" aria-label="Interactive examples"><a href="#reading">AnalysisGNN</a><a href="#scoreprompts">ScorePrompts</a><a href="#omr">Optical music recognition</a><a href="#restoration">Source restoration</a><a href="#senseshift">SenseShift</a></nav>
 {{ partial "reading.html" . }}
 {{ partial "studies.html" . }}
 <section class="columns" id="background">
