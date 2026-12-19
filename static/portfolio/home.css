@@ -728,3 +728,18 @@ footer > div:first-child { max-width: 660px; }
   .graph-story { margin-top: 32px; }
   .engineering { grid-template-columns: 100%; gap: 18px; }
 }
+
+#partitura {
+  padding: 32px 0;
+  border-top: 1px solid;
+}
+#partitura p {
+  max-width: 78ch;
+  font: 17px/1.55 Plex, sans-serif;
+  margin: 10px 0;
+}
+#partitura iframe {
+  display: block;
+  border: none;
+  margin-top: 24px;
+}

@@ -48,7 +48,7 @@
     <a href="#reading">Interactive harmonic analysis with AnalysisGNN</a>
   </div>
 </section>
-<nav class="jump" aria-label="Interactive examples"><a href="#omr">Optical music recognition</a><a href="#reading">AnalysisGNN</a><a href="#scoreprompts">ScorePrompts</a><a href="#restoration">Source restoration</a><a href="#senseshift">SenseShift</a></nav>
+<nav class="jump" aria-label="Interactive examples"><a href="#omr">Optical music recognition</a><a href="#partitura">Partitura</a><a href="#reading">AnalysisGNN</a><a href="#scoreprompts">ScorePrompts</a><a href="#restoration">Source restoration</a><a href="#senseshift">SenseShift</a></nav>
 {{ partial "studies.html" . }}
 <section class="columns" id="background">
   <div>
@@ -71,7 +71,7 @@
       <div class="row"><a href="{{ .href }}">{{ .title }}</a><span>{{ .summary }}</span></div>
     {{ end }}
     <div class="row"><a href="https://github.com/manoskary/neural-morphing">Neural Morphing</a><span>Transform a sound using a palette of reference sounds.</span></div>
-    <div class="row" id="partitura"><a href="https://github.com/CPJKU/partitura">Partitura</a><span>I help develop and release this Python library for working with musical scores and performances.</span></div>
+    <div class="row" id="partitura-project"><a href="https://github.com/CPJKU/partitura">Partitura</a><span>I help develop and release this Python library for working with musical scores and performances.</span></div>
     <div class="row"><a href="https://github.com/manoskary/graphmuse">GraphMuse</a><span>Build and sample graphs from musical scores in Python.</span></div>
     <details><summary>More demos</summary>
       {{ range (after 2 site.Data.demos.featured | append site.Data.demos.more) }}
