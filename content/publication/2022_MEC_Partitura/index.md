@@ -5,7 +5,7 @@ title: "Partitura: A Python Package for Symbolic Music Processing"
 # If you created a profile for a user (e.g. the default `admin` user), write the username (folder name) here 
 # and it will be replaced with their full name and linked to their profile.
 authors:
-- Carlos Canchino Chacon
+- Carlos Cancino-Chacón
 - Silvan Peter
 - admin
 - Francesco Foscarin
@@ -36,7 +36,7 @@ publication_short: In *MEC*
 abstract: This demo paper introduces partitura, a Python package for handling symbolic musical information. The principal aim of this package is to handle richly structured musical information as conveyed by modern staff music notation. It provides a much wider range of possibilities to deal with music than the more reductive (but very common) piano roll-oriented approach inspired by the MIDI standard. The package is an open source project and is available on GitHub.
 
 # Summary. An optional shortened abstract.
-summary:  In this paper we present partitura, a Python package music symbolic music processing.
+summary:  Partitura is a Python package for reading, writing and analysing musical scores and performances.
 
 tags: []
 
